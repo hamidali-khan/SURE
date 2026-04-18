@@ -1,0 +1,42 @@
+# SURE default hyperparameters
+# See knowledge_base/method_specification.md for theoretical justification.
+
+experiment:
+  name: sure_default
+  seed: 0
+  output_dir: /content/drive/MyDrive/SURE_Results
+
+data:
+  dataset: PACS
+  data_dir: ./data
+  test_envs: [3]          # PACS: 0=Art, 1=Cartoon, 2=Photo, 3=Sketch
+  holdout_fraction: 0.2
+
+model:
+  backbone: vit_base_patch16_clip_224
+  pretrained: true
+  num_classes: 7
+
+train:
+  steps: 5001
+  checkpoint_freq: 100
+  batch_size: 32
+  lr: 5.0e-5
+  weight_decay: 0.05
+  optimizer: adamw
+
+sure:
+  gate_type: bilinear       # bilinear | head
+  gate_layers: [11]         # 0-indexed ViT block indices
+  gate_alpha: 0.15
+  gate_lr: 1.0e-4
+  lambda_fishr_edge: 0.1
+  lambda_coverage: 0.01
+  entropy_floor: 2.0
+  eps: 1.0e-8
+
+erm_plus:
+  mpa_decay: 0.999
+  mpa_start_step: 1000
+
+seeds: [0, 1, 2]

@@ -1,0 +1,38 @@
+# Claude Code skill files (contains local agent configs)
+.claude/
+
+# DomainBed clone (re-cloned as needed)
+domainbed/
+
+# Data and results
+data/
+results/
+sweep_output/
+
+# Model checkpoints
+*.pt
+*.pth
+*.ckpt
+
+# Wandb
+wandb/
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.egg-info/
+dist/
+build/
+.eggs/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
